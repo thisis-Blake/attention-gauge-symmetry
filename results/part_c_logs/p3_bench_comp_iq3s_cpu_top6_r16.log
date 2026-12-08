@@ -1,0 +1,189 @@
+=== RUN 1/5 (8.92s) ===
+ him as " a young actor who has the potential to be very good " . In 2002 Boulter had a guest role in the television series Judge John Deed ; he portrayed " Adam " in the episode " The Devil 's Advocate " . Boulter landed a role as " Craig " in the episode " Teddy 's Story " of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek Jacobi . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 Boulter starred alongside Ben Whishaw in the play Citizenship written by Mark Ravenhill .
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.207 I llama_completion: llama backend init
+0.00.009.213 I llama_completion: load the model and apply lora adapter, if any
+0.00.534.413 I cmn          init: llama threadpool init, n_threads = 16
+0.00.639.892 I 
+0.00.639.975 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.639.978 I 
+0.00.640.336 I sampler seed: 4294967295
+0.00.640.346 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.640.353 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.640.354 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.00.640.354 I 
+0.08.613.867 I common_perf_print:    sampling time =      14.12 ms
+0.08.613.868 I common_perf_print:    samplers time =       5.77 ms /   640 tokens
+0.08.613.872 I common_perf_print:        load time =     350.85 ms
+0.08.613.873 I common_perf_print: prompt eval time =    1694.00 ms /   512 tokens (    3.31 ms per token,   302.24 tokens per second)
+0.08.613.874 I common_perf_print:        eval time =    6261.21 ms /   127 runs   (   49.30 ms per token,    20.28 tokens per second)
+0.08.613.874 I common_perf_print:       total time =    7973.99 ms /   639 tokens
+0.08.613.874 I common_perf_print: unaccounted time =       4.66 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.08.613.875 I common_perf_print:    graphs reused =        126
+0.08.613.875 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 2/5 (9.07s) ===
+ him as " a young actor who has the potential to be very good " . In 2002 Boulter had a guest role in the television series Judge John Deed ; he portrayed " Adam " in the episode " The Devil 's Advocate " . Boulter landed a role as " Craig " in the episode " Teddy 's Story " of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek Jacobi . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 Boulter starred alongside Ben Whishaw in the play Citizenship written by Mark Ravenhill .
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.263 I llama_completion: llama backend init
+0.00.009.269 I llama_completion: load the model and apply lora adapter, if any
+0.00.560.835 I cmn          init: llama threadpool init, n_threads = 16
+0.00.650.069 I 
+0.00.650.134 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.650.135 I 
+0.00.650.474 I sampler seed: 4294967295
+0.00.650.484 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.650.491 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.650.491 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.00.650.491 I 
+0.08.774.101 I common_perf_print:    sampling time =      15.01 ms
+0.08.774.102 I common_perf_print:    samplers time =       5.79 ms /   640 tokens
+0.08.774.106 I common_perf_print:        load time =     372.92 ms
+0.08.774.106 I common_perf_print: prompt eval time =    1717.78 ms /   512 tokens (    3.36 ms per token,   298.06 tokens per second)
+0.08.774.107 I common_perf_print:        eval time =    6386.80 ms /   127 runs   (   50.29 ms per token,    19.88 tokens per second)
+0.08.774.107 I common_perf_print:       total time =    8124.04 ms /   639 tokens
+0.08.774.108 I common_perf_print: unaccounted time =       4.46 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.08.774.109 I common_perf_print:    graphs reused =        126
+0.08.774.109 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 3/5 (8.96s) ===
+ him as " a young actor who has the potential to be very good " . In 2002 Boulter had a guest role in the television series Judge John Deed ; he portrayed " Adam " in the episode " The Devil 's Advocate " . Boulter landed a role as " Craig " in the episode " Teddy 's Story " of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek Jacobi . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 Boulter starred alongside Ben Whishaw in the play Citizenship written by Mark Ravenhill .
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.190 I llama_completion: llama backend init
+0.00.009.196 I llama_completion: load the model and apply lora adapter, if any
+0.00.557.968 I cmn          init: llama threadpool init, n_threads = 16
+0.00.652.059 I 
+0.00.652.139 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.652.141 I 
+0.00.652.482 I sampler seed: 4294967295
+0.00.652.491 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.652.497 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.652.497 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.00.652.497 I 
+0.08.664.832 I common_perf_print:    sampling time =      13.91 ms
+0.08.664.833 I common_perf_print:    samplers time =       5.56 ms /   640 tokens
+0.08.664.836 I common_perf_print:        load time =     365.92 ms
+0.08.664.838 I common_perf_print: prompt eval time =    1691.45 ms /   512 tokens (    3.30 ms per token,   302.70 tokens per second)
+0.08.664.842 I common_perf_print:        eval time =    6302.93 ms /   127 runs   (   49.63 ms per token,    20.15 tokens per second)
+0.08.664.843 I common_perf_print:       total time =    8012.78 ms /   639 tokens
+0.08.664.843 I common_perf_print: unaccounted time =       4.48 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.08.664.843 I common_perf_print:    graphs reused =        126
+0.08.664.843 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 4/5 (9.01s) ===
+ him as " a young actor who has the potential to be very good " . In 2002 Boulter had a guest role in the television series Judge John Deed ; he portrayed " Adam " in the episode " The Devil 's Advocate " . Boulter landed a role as " Craig " in the episode " Teddy 's Story " of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek Jacobi . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 Boulter starred alongside Ben Whishaw in the play Citizenship written by Mark Ravenhill .
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.157 I llama_completion: llama backend init
+0.00.009.163 I llama_completion: load the model and apply lora adapter, if any
+0.00.552.606 I cmn          init: llama threadpool init, n_threads = 16
+0.00.642.275 I 
+0.00.642.352 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.642.354 I 
+0.00.642.715 I sampler seed: 4294967295
+0.00.642.728 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.642.736 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.642.737 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.00.642.737 I 
+0.08.703.142 I common_perf_print:    sampling time =      14.50 ms
+0.08.703.144 I common_perf_print:    samplers time =       5.88 ms /   640 tokens
+0.08.703.147 I common_perf_print:        load time =     373.59 ms
+0.08.703.148 I common_perf_print: prompt eval time =    1740.42 ms /   512 tokens (    3.40 ms per token,   294.18 tokens per second)
+0.08.703.148 I common_perf_print:        eval time =    6301.48 ms /   127 runs   (   49.62 ms per token,    20.15 tokens per second)
+0.08.703.149 I common_perf_print:       total time =    8060.88 ms /   639 tokens
+0.08.703.149 I common_perf_print: unaccounted time =       4.47 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.08.703.149 I common_perf_print:    graphs reused =        126
+0.08.703.150 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 5/5 (9.06s) ===
+ him as " a young actor who has the potential to be very good " . In 2002 Boulter had a guest role in the television series Judge John Deed ; he portrayed " Adam " in the episode " The Devil 's Advocate " . Boulter landed a role as " Craig " in the episode " Teddy 's Story " of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek Jacobi . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 Boulter starred alongside Ben Whishaw in the play Citizenship written by Mark Ravenhill .
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.227 I llama_completion: llama backend init
+0.00.009.237 I llama_completion: load the model and apply lora adapter, if any
+0.00.565.772 I cmn          init: llama threadpool init, n_threads = 16
+0.00.656.228 I 
+0.00.656.307 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.656.309 I 
+0.00.656.639 I sampler seed: 4294967295
+0.00.656.647 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.00.656.653 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.00.656.654 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.00.656.654 I 
+0.08.756.602 I common_perf_print:    sampling time =      15.22 ms
+0.08.756.603 I common_perf_print:    samplers time =       6.04 ms /   640 tokens
+0.08.756.607 I common_perf_print:        load time =     363.23 ms
+0.08.756.607 I common_perf_print: prompt eval time =    1692.48 ms /   512 tokens (    3.31 ms per token,   302.51 tokens per second)
+0.08.756.608 I common_perf_print:        eval time =    6388.32 ms /   127 runs   (   50.30 ms per token,    19.88 tokens per second)
+0.08.756.609 I common_perf_print:       total time =    8100.38 ms /   639 tokens
+0.08.756.610 I common_perf_print: unaccounted time =       4.35 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.08.756.617 I common_perf_print:    graphs reused =        126
+0.08.756.618 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

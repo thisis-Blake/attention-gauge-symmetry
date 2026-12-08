@@ -1,0 +1,174 @@
+=== RUN 1/5 (4.12s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+0.00.089.030 I llama_completion: llama backend init
+0.00.089.039 I llama_completion: load the model and apply lora adapter, if any
+0.01.095.157 I cmn          init: llama threadpool init, n_threads = 16
+0.01.158.184 I 
+0.01.158.253 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.158.254 I 
+0.01.158.613 I sampler seed: 4294967295
+0.01.158.622 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.158.628 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.158.628 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.01.158.629 I 
+0.03.694.562 I common_perf_print:    sampling time =      14.85 ms
+0.03.694.564 I common_perf_print:    samplers time =       4.89 ms /   640 tokens
+0.03.694.568 I common_perf_print:        load time =     734.47 ms
+0.03.694.569 I common_perf_print: prompt eval time =     236.96 ms /   512 tokens (    0.46 ms per token,  2160.67 tokens per second)
+0.03.694.570 I common_perf_print:        eval time =    2282.54 ms /   127 runs   (   17.97 ms per token,    55.64 tokens per second)
+0.03.694.570 I common_perf_print:       total time =    2536.39 ms /   639 tokens
+0.03.694.570 I common_perf_print: unaccounted time =       2.03 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.03.694.570 I common_perf_print:    graphs reused =        126
+0.03.694.571 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 2/5 (4.22s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+0.00.095.896 I llama_completion: llama backend init
+0.00.095.904 I llama_completion: load the model and apply lora adapter, if any
+0.01.075.132 I cmn          init: llama threadpool init, n_threads = 16
+0.01.134.803 I 
+0.01.134.861 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.134.862 I 
+0.01.135.237 I sampler seed: 4294967295
+0.01.135.245 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.135.251 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.135.252 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.01.135.252 I 
+0.03.771.581 I common_perf_print:    sampling time =      12.01 ms
+0.03.771.582 I common_perf_print:    samplers time =       4.63 ms /   640 tokens
+0.03.771.586 I common_perf_print:        load time =     722.61 ms
+0.03.771.587 I common_perf_print: prompt eval time =     350.55 ms /   512 tokens (    0.68 ms per token,  1460.57 tokens per second)
+0.03.771.587 I common_perf_print:        eval time =    2272.59 ms /   127 runs   (   17.89 ms per token,    55.88 tokens per second)
+0.03.771.588 I common_perf_print:       total time =    2636.79 ms /   639 tokens
+0.03.771.588 I common_perf_print: unaccounted time =       1.64 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.03.771.588 I common_perf_print:    graphs reused =        126
+0.03.771.589 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 3/5 (4.21s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+0.00.088.322 I llama_completion: llama backend init
+0.00.088.330 I llama_completion: load the model and apply lora adapter, if any
+0.01.087.104 I cmn          init: llama threadpool init, n_threads = 16
+0.01.148.453 I 
+0.01.148.508 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.148.510 I 
+0.01.148.846 I sampler seed: 4294967295
+0.01.148.854 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.148.859 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.148.859 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.01.148.859 I 
+0.03.783.831 I common_perf_print:    sampling time =      12.14 ms
+0.03.783.832 I common_perf_print:    samplers time =       4.80 ms /   640 tokens
+0.03.783.836 I common_perf_print:        load time =     735.33 ms
+0.03.783.837 I common_perf_print: prompt eval time =     274.57 ms /   512 tokens (    0.54 ms per token,  1864.74 tokens per second)
+0.03.783.837 I common_perf_print:        eval time =    2346.91 ms /   127 runs   (   18.48 ms per token,    54.11 tokens per second)
+0.03.783.838 I common_perf_print:       total time =    2635.39 ms /   639 tokens
+0.03.783.838 I common_perf_print: unaccounted time =       1.77 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.03.783.839 I common_perf_print:    graphs reused =        126
+0.03.783.839 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 4/5 (4.08s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+0.00.089.501 I llama_completion: llama backend init
+0.00.089.508 I llama_completion: load the model and apply lora adapter, if any
+0.01.086.315 I cmn          init: llama threadpool init, n_threads = 16
+0.01.150.987 I 
+0.01.151.055 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.151.056 I 
+0.01.151.410 I sampler seed: 4294967295
+0.01.151.419 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.151.424 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.151.425 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.01.151.425 I 
+0.03.650.555 I common_perf_print:    sampling time =      12.62 ms
+0.03.650.556 I common_perf_print:    samplers time =       5.27 ms /   640 tokens
+0.03.650.560 I common_perf_print:        load time =     734.25 ms
+0.03.650.561 I common_perf_print: prompt eval time =     255.20 ms /   512 tokens (    0.50 ms per token,  2006.28 tokens per second)
+0.03.650.562 I common_perf_print:        eval time =    2230.27 ms /   127 runs   (   17.56 ms per token,    56.94 tokens per second)
+0.03.650.562 I common_perf_print:       total time =    2499.58 ms /   639 tokens
+0.03.650.562 I common_perf_print: unaccounted time =       1.49 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.03.650.562 I common_perf_print:    graphs reused =        126
+0.03.650.563 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 5/5 (4.02s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+0.00.091.345 I llama_completion: llama backend init
+0.00.091.353 I llama_completion: load the model and apply lora adapter, if any
+0.01.094.092 I cmn          init: llama threadpool init, n_threads = 16
+0.01.155.476 I 
+0.01.155.543 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.155.545 I 
+0.01.155.899 I sampler seed: 4294967295
+0.01.155.909 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.01.155.915 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.01.155.915 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.01.155.915 I 
+0.03.598.121 I common_perf_print:    sampling time =      11.78 ms
+0.03.598.121 I common_perf_print:    samplers time =       4.62 ms /   640 tokens
+0.03.598.128 I common_perf_print:        load time =     734.18 ms
+0.03.598.130 I common_perf_print: prompt eval time =     232.97 ms /   512 tokens (    0.46 ms per token,  2197.76 tokens per second)
+0.03.598.130 I common_perf_print:        eval time =    2196.38 ms /   127 runs   (   17.29 ms per token,    57.82 tokens per second)
+0.03.598.131 I common_perf_print:       total time =    2442.66 ms /   639 tokens
+0.03.598.131 I common_perf_print: unaccounted time =       1.53 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.03.598.131 I common_perf_print:    graphs reused =        126
+0.03.598.132 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

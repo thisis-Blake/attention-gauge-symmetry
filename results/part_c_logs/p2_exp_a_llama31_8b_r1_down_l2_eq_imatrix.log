@@ -1,0 +1,18 @@
+1.10 minutes
+[1]6.9294,[2]9.6732,[3]10.0592,[4]9.0365,[5]9.4616,[6]9.2628,[7]9.7995,[8]9.7938,
+[9]8.9461,[10]8.5790,[11]8.5641,[12]8.6360,[13]8.6211,[14]8.6794,[15]8.7774,[16]8.8874,
+[17]8.6867,[18]8.4359,[19]8.4102,[20]8.4379,[21]8.5654,[22]8.6326,[23]8.6002,[24]8.3152,[25]8.2410,[26]8.1069,[27]8.0925,[28]7.8583,
+[29]7.7911,[30]7.5627,[31]7.5253,[32]7.4360,[33]7.3592,[34]7.2973,[35]7.2948,[36]7.2382,
+[37]7.1993,[38]7.0729,[39]6.9678,[40]7.0078,
+Final estimate: PPL = 7.0078 +/- 0.16631
+
+
+
+--- STDERR ---
+0.02.849.046 I cmn          init: llama threadpool init, n_threads = 16
+0.02.849.072 I 
+0.02.849.139 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.849.144 I compute_imatrix: tokenizing the input ..
+0.02.860.759 I compute_imatrix: tokenization took 11.613 ms
+0.02.860.782 I compute_imatrix: computing over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.09.533.371 I compute_imatrix: 6.67 seconds per pass - ETA 

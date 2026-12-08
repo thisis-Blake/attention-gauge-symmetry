@@ -1,0 +1,35 @@
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Cached datasets, probe batches, and external helper clones
+data/
+models/
+tools/
+
+# Large model weights, quantized artifacts, and reference logit dumps
+*.gguf
+*.kld
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Hugging Face / local caches & OS files
+.cache/
+hf_cache/
+routh-hf-cache/
+.DS_Store
+
+# Verbose GGUF conversion/quantization build logs (keep g2mm_build/*_quantize.log used by plot_part_c_g2.py)
+results/part_c_logs/g2mm_build/*_convert.log
+results/part_c_logs/*_convert.log
+results/part_c_logs/*_quantize.log
+results/part_c_logs/*_build.log
+results/part_c_logs/g3_graft_sanity_check.log

@@ -1,0 +1,12 @@
+| model                          |       size |     params | backend    | ngl | threads |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | --: | --------------: | -------------------: |
+| llama 8B IQ3_S - 3.4375 bpw    |   3.42 GiB |     8.03 B | CUDA       |  99 |      16 |   1 |           pp512 |     2877.36 ± 447.88 |
+| llama 8B IQ3_S - 3.4375 bpw    |   3.42 GiB |     8.03 B | CUDA       |  99 |      16 |   1 |           tg128 |         67.09 ± 1.54 |
+
+build: 1579b0254 (12977)
+
+--- STDERR ---
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+load_backend: loaded CUDA backend from /app/libggml-cuda.so
+load_backend: loaded CPU backend from /app/libggml-cpu-zen4.so

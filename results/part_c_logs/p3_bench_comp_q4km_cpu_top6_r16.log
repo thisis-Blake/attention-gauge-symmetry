@@ -1,0 +1,214 @@
+=== RUN 1/5 (11.99s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.223 I llama_completion: llama backend init
+0.00.009.229 I llama_completion: load the model and apply lora adapter, if any
+0.02.978.815 W llama_adapter_lora_init_impl: lora for 'blk.20.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.978.822 W llama_adapter_lora_init_impl: lora for 'blk.22.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.978.823 W llama_adapter_lora_init_impl: lora for 'blk.23.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.978.824 W llama_adapter_lora_init_impl: lora for 'blk.25.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.978.825 W llama_adapter_lora_init_impl: lora for 'blk.26.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.03.028.428 I cmn          init: llama threadpool init, n_threads = 16
+0.03.077.859 I 
+0.03.077.945 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.03.077.946 I 
+0.03.078.296 I sampler seed: 4294967295
+0.03.078.304 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.03.078.309 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.03.078.310 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.03.078.310 I 
+0.11.504.722 I common_perf_print:    sampling time =      14.36 ms
+0.11.504.723 I common_perf_print:    samplers time =       5.42 ms /   640 tokens
+0.11.504.727 I common_perf_print:        load time =    2839.49 ms
+0.11.504.728 I common_perf_print: prompt eval time =    2393.30 ms /   512 tokens (    4.67 ms per token,   213.93 tokens per second)
+0.11.504.728 I common_perf_print:        eval time =    6014.50 ms /   127 runs   (   47.36 ms per token,    21.12 tokens per second)
+0.11.504.729 I common_perf_print:       total time =    8426.87 ms /   639 tokens
+0.11.504.729 I common_perf_print: unaccounted time =       4.71 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.11.504.729 I common_perf_print:    graphs reused =        126
+0.11.504.729 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 2/5 (11.9s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.008.745 I llama_completion: llama backend init
+0.00.008.749 I llama_completion: load the model and apply lora adapter, if any
+0.02.851.962 W llama_adapter_lora_init_impl: lora for 'blk.20.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.851.970 W llama_adapter_lora_init_impl: lora for 'blk.22.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.851.972 W llama_adapter_lora_init_impl: lora for 'blk.23.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.851.972 W llama_adapter_lora_init_impl: lora for 'blk.25.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.851.973 W llama_adapter_lora_init_impl: lora for 'blk.26.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.899.837 I cmn          init: llama threadpool init, n_threads = 16
+0.02.948.543 I 
+0.02.948.617 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.948.618 I 
+0.02.948.946 I sampler seed: 4294967295
+0.02.948.954 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.948.960 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.948.961 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.02.948.962 I 
+0.11.410.073 I common_perf_print:    sampling time =      13.32 ms
+0.11.410.074 I common_perf_print:    samplers time =       5.13 ms /   640 tokens
+0.11.410.077 I common_perf_print:        load time =    2732.97 ms
+0.11.410.078 I common_perf_print: prompt eval time =    2384.86 ms /   512 tokens (    4.66 ms per token,   214.69 tokens per second)
+0.11.410.079 I common_perf_print:        eval time =    6058.69 ms /   127 runs   (   47.71 ms per token,    20.96 tokens per second)
+0.11.410.079 I common_perf_print:       total time =    8461.54 ms /   639 tokens
+0.11.410.080 I common_perf_print: unaccounted time =       4.67 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.11.410.080 I common_perf_print:    graphs reused =        126
+0.11.410.080 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 3/5 (12.15s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.008.852 I llama_completion: llama backend init
+0.00.008.857 I llama_completion: load the model and apply lora adapter, if any
+0.02.814.312 W llama_adapter_lora_init_impl: lora for 'blk.20.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.814.321 W llama_adapter_lora_init_impl: lora for 'blk.22.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.814.322 W llama_adapter_lora_init_impl: lora for 'blk.23.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.814.323 W llama_adapter_lora_init_impl: lora for 'blk.25.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.814.324 W llama_adapter_lora_init_impl: lora for 'blk.26.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.863.725 I cmn          init: llama threadpool init, n_threads = 16
+0.02.917.263 I 
+0.02.917.343 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.917.345 I 
+0.02.917.677 I sampler seed: 4294967295
+0.02.917.686 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.917.692 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.917.693 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.02.917.693 I 
+0.11.656.903 I common_perf_print:    sampling time =      12.96 ms
+0.11.656.904 I common_perf_print:    samplers time =       4.98 ms /   640 tokens
+0.11.656.908 I common_perf_print:        load time =    2684.34 ms
+0.11.656.910 I common_perf_print: prompt eval time =    2417.86 ms /   512 tokens (    4.72 ms per token,   211.76 tokens per second)
+0.11.656.914 I common_perf_print:        eval time =    6304.37 ms /   127 runs   (   49.64 ms per token,    20.14 tokens per second)
+0.11.656.915 I common_perf_print:       total time =    8739.65 ms /   639 tokens
+0.11.656.915 I common_perf_print: unaccounted time =       4.45 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.11.656.915 I common_perf_print:    graphs reused =        126
+0.11.656.916 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 4/5 (11.87s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.008.742 I llama_completion: llama backend init
+0.00.008.747 I llama_completion: load the model and apply lora adapter, if any
+0.02.790.546 W llama_adapter_lora_init_impl: lora for 'blk.20.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.790.554 W llama_adapter_lora_init_impl: lora for 'blk.22.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.790.555 W llama_adapter_lora_init_impl: lora for 'blk.23.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.790.556 W llama_adapter_lora_init_impl: lora for 'blk.25.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.790.557 W llama_adapter_lora_init_impl: lora for 'blk.26.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.838.416 I cmn          init: llama threadpool init, n_threads = 16
+0.02.886.597 I 
+0.02.886.671 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.886.673 I 
+0.02.887.023 I sampler seed: 4294967295
+0.02.887.031 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.887.038 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.887.039 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.02.887.039 I 
+0.11.383.158 I common_perf_print:    sampling time =      14.43 ms
+0.11.383.161 I common_perf_print:    samplers time =       5.12 ms /   640 tokens
+0.11.383.165 I common_perf_print:        load time =    2662.16 ms
+0.11.383.166 I common_perf_print: prompt eval time =    2333.63 ms /   512 tokens (    4.56 ms per token,   219.40 tokens per second)
+0.11.383.167 I common_perf_print:        eval time =    6143.89 ms /   127 runs   (   48.38 ms per token,    20.67 tokens per second)
+0.11.383.167 I common_perf_print:       total time =    8496.57 ms /   639 tokens
+0.11.383.167 I common_perf_print: unaccounted time =       4.62 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.11.383.168 I common_perf_print:    graphs reused =        126
+0.11.383.168 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+=== RUN 5/5 (11.76s) ===
+ him as " a young actor who is a joy to watch " . In 2002 Boulter had a guest role in the television series Judge John Deed . He was cast in the 2004 theatre production of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and starred alongside Ben Whishaw , Shane Zaza , Harry Kent , Fraser Ayres , Sophie Stanton and Dominic Hall . 
+
+ = = = 2006 – 2010 = = = 
+
+
+ In 2006 , Boulter starred alongside Whish
+
+
+--- STDERR ---
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.009.613 I llama_completion: llama backend init
+0.00.009.620 I llama_completion: load the model and apply lora adapter, if any
+0.02.759.951 W llama_adapter_lora_init_impl: lora for 'blk.20.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.759.959 W llama_adapter_lora_init_impl: lora for 'blk.22.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.759.960 W llama_adapter_lora_init_impl: lora for 'blk.23.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.759.961 W llama_adapter_lora_init_impl: lora for 'blk.25.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.759.961 W llama_adapter_lora_init_impl: lora for 'blk.26.ffn_down.weight' cannot use buft 'CPU_REPACK', fallback to CPU
+0.02.807.186 I cmn          init: llama threadpool init, n_threads = 16
+0.02.858.089 I 
+0.02.858.168 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.858.170 I 
+0.02.858.500 I sampler seed: 4294967295
+0.02.858.509 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.900, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.02.858.515 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.02.858.516 I generate: n_ctx = 1024, n_batch = 2048, n_predict = 128, n_keep = 1
+0.02.858.516 I 
+0.11.287.144 I common_perf_print:    sampling time =      13.74 ms
+0.11.287.145 I common_perf_print:    samplers time =       5.57 ms /   640 tokens
+0.11.287.148 I common_perf_print:        load time =    2641.03 ms
+0.11.287.149 I common_perf_print: prompt eval time =    2369.22 ms /   512 tokens (    4.63 ms per token,   216.10 tokens per second)
+0.11.287.150 I common_perf_print:        eval time =    6041.35 ms /   127 runs   (   47.57 ms per token,    21.02 tokens per second)
+0.11.287.150 I common_perf_print:       total time =    8429.06 ms /   639 tokens
+0.11.287.151 I common_perf_print: unaccounted time =       4.74 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.11.287.151 I common_perf_print:    graphs reused =        126
+0.11.287.151 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

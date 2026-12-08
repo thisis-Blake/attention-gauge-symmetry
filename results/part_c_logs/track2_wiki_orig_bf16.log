@@ -1,0 +1,14 @@
+0.15 minutes
+[1]5.5302,[2]7.1746,[3]5.9745,[4]5.6251,[5]5.5060,[6]5.5004,[7]5.5209,[8]5.7094,[9]5.7220,[10]5.9676,[11]5.8559,[12]6.0840,[13]6.3380,[14]6.2394,[15]6.2497,[16]6.4611,[17]6.1528,[18]6.2988,[19]6.3019,[20]6.3215,[21]6.1872,[22]6.2463,[23]6.0493,[24]5.8264,[25]5.7107,[26]5.6081,[27]5.4772,[28]5.4334,[29]5.5322,[30]5.4978,[31]5.4895,[32]5.5251,[33]5.4868,[34]5.5293,[35]5.5905,[36]5.6908,[37]5.7927,[38]5.8305,[39]5.8293,[40]5.8969,[41]5.9326,[42]5.9479,[43]5.9859,[44]5.9784,[45]6.0030,[46]6.0081,[47]6.1179,[48]6.2003,[49]6.1861,[50]6.2310,[51]6.2398,[52]6.2710,[53]6.3134,[54]6.3642,[55]6.3794,[56]6.4235,[57]6.4179,[58]6.4298,[59]6.4602,[60]6.4826,[61]6.4981,[62]6.5451,[63]6.6084,[64]6.6263,
+
+
+--- STDERR ---
+0.00.567.283 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.230.052 I cmn          init: llama threadpool init, n_threads = 16
+0.01.301.419 I 
+0.01.301.487 I system_info: n_threads = 16 (n_threads_batch = 16) / 64 | CUDA : ARCHS = 500,610,700,750,800,860,890,900,1200 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.301.544 I perplexity: saving all logits to /kld/qwen25_7b_wiki_bf16.kld
+0.01.301.549 I perplexity: tokenizing the input ..
+0.01.504.097 I perplexity: tokenization took 202.538 ms
+0.01.504.158 I perplexity: calculating perplexity over 64 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.02.181.285 I perplexity: 0.62 seconds per pass - ETA 0.07.458.463 I Final estimate: PPL = 6.6263 +/- 0.12593
