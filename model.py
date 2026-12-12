@@ -49,6 +49,10 @@ class GPTConfig:
     tie_weights: bool = True
     init_std: float = 0.02
     exact_math_attn: bool = False
+    mlp_type: str = "gelu"  # "gelu" or "swiglu"
+    mlp_hidden_dim: int | None = None
+    norm_type: str = "layernorm"  # "layernorm" or "rmsnorm"
+    freeze_norm: bool = False
 
     def __post_init__(self) -> None:
         if self.d_model % self.n_head != 0:
@@ -57,10 +61,24 @@ class GPTConfig:
             )
         if self.use_rope and (self.d_head % 2 != 0):
             raise ValueError(f"d_head ({self.d_head}) must be even when use_rope=True")
+        if self.mlp_type not in ("gelu", "swiglu"):
+            raise ValueError(f"mlp_type must be 'gelu' or 'swiglu', got {self.mlp_type!r}")
+        if self.norm_type not in ("layernorm", "rmsnorm"):
+            raise ValueError(f"norm_type must be 'layernorm' or 'rmsnorm', got {self.norm_type!r}")
 
     @property
     def d_head(self) -> int:
         return self.d_model // self.n_head
+
+    @property
+    def d_ff(self) -> int:
+        if self.mlp_hidden_dim is not None:
+            return int(self.mlp_hidden_dim)
+        if self.mlp_type == "swiglu":
+            # Parameter-matched to 2-layer 4x GELU (8/3 * d_model rounded up to multiple of 8)
+            raw = (2 * self.d_model * self.mlp_ratio) // 3
+            return int(((raw + 7) // 8) * 8)
+        return int(self.d_model * self.mlp_ratio)
 
 
 def _build_rope_cache(
@@ -158,12 +176,40 @@ class ExactSymmetryAttention(nn.Module):
         return self.o_proj(y)
 
 
+class RMSNorm(nn.Module):
+    """Exact RMSNorm with optional learnable gain gamma (O(d_model)-equivariant when gamma=1)."""
+
+    def __init__(self, d_model: int, eps: float = 1e-5, freeze: bool = False) -> None:
+        super().__init__()
+        self.eps = float(eps)
+        self.weight = nn.Parameter(torch.ones(d_model), requires_grad=not freeze)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        orig_dtype = x.dtype
+        # Compute RMS in fp32 for bf16/fp16 stability, preserve fp64 in double mode
+        compute_dtype = torch.float64 if orig_dtype == torch.float64 else torch.float32
+        xf = x.to(dtype=compute_dtype)
+        inv_rms = torch.rsqrt(xf.pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        y = (xf * inv_rms).to(dtype=orig_dtype)
+        return y * self.weight
+
+
+def _make_norm(config: GPTConfig) -> nn.Module:
+    if config.norm_type == "rmsnorm":
+        return RMSNorm(config.d_model, eps=1e-5, freeze=config.freeze_norm)
+    ln = nn.LayerNorm(config.d_model)
+    if config.freeze_norm:
+        ln.weight.requires_grad_(False)
+        ln.bias.requires_grad_(False)
+    return ln
+
+
 class MLP(nn.Module):
     """Standard 2-layer GELU feed-forward block."""
 
     def __init__(self, config: GPTConfig) -> None:
         super().__init__()
-        hidden = config.d_model * config.mlp_ratio
+        hidden = config.d_ff
         self.fc1 = nn.Linear(config.d_model, hidden, bias=config.mlp_bias)
         self.act = nn.GELU()
         self.fc2 = nn.Linear(hidden, config.d_model, bias=config.mlp_bias)
@@ -172,15 +218,34 @@ class MLP(nn.Module):
         return self.fc2(self.act(self.fc1(x)))
 
 
-class TransformerBlock(nn.Module):
-    """Pre-LayerNorm Transformer block."""
+class SwiGLUMLP(nn.Module):
+    """Zero-bias SwiGLU feed-forward block with exact per-channel R_+^{d_ff} scaling gauge
+    on (up_proj, down_proj):
+        mlp(x) = down_proj(silu(gate_proj(x)) * up_proj(x))
+    Under (up_proj[j, :], down_proj[:, j]) -> (s_j * up_proj[j, :], s_j^{-1} * down_proj[:, j])
+    for any s_j > 0, the MLP output is identically invariant.
+    """
 
     def __init__(self, config: GPTConfig) -> None:
         super().__init__()
-        self.ln1 = nn.LayerNorm(config.d_model)
+        hidden = config.d_ff
+        self.gate_proj = nn.Linear(config.d_model, hidden, bias=config.mlp_bias)
+        self.up_proj = nn.Linear(config.d_model, hidden, bias=config.mlp_bias)
+        self.down_proj = nn.Linear(hidden, config.d_model, bias=config.mlp_bias)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
+
+
+class TransformerBlock(nn.Module):
+    """Pre-Norm Transformer block."""
+
+    def __init__(self, config: GPTConfig) -> None:
+        super().__init__()
+        self.ln1 = _make_norm(config)
         self.attn = ExactSymmetryAttention(config)
-        self.ln2 = nn.LayerNorm(config.d_model)
-        self.mlp = MLP(config)
+        self.ln2 = _make_norm(config)
+        self.mlp: nn.Module = SwiGLUMLP(config) if config.mlp_type == "swiglu" else MLP(config)
 
     def forward(
         self,
@@ -194,7 +259,7 @@ class TransformerBlock(nn.Module):
 
 
 class ExactSymmetryGPT(nn.Module):
-    """Minimal nanoGPT-style causal language model for Part B controlled optimizer runs."""
+    """Minimal nanoGPT-style causal language model for Part B/D controlled optimizer runs."""
 
     def __init__(self, config: GPTConfig) -> None:
         super().__init__()
@@ -207,7 +272,7 @@ class ExactSymmetryGPT(nn.Module):
         self.blocks = nn.ModuleList(
             [TransformerBlock(config) for _ in range(config.n_layer)]
         )
-        self.ln_f = nn.LayerNorm(config.d_model)
+        self.ln_f = _make_norm(config)
         self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
 
         self.apply(self._init_weights)
@@ -246,6 +311,8 @@ class ExactSymmetryGPT(nn.Module):
         elif isinstance(module, nn.LayerNorm):
             nn.init.ones_(module.weight)
             nn.init.zeros_(module.bias)
+        elif isinstance(module, RMSNorm):
+            nn.init.ones_(module.weight)
 
     def count_parameters(self, non_embedding: bool = False) -> int:
         seen: set[int] = set()
@@ -259,10 +326,15 @@ class ExactSymmetryGPT(nn.Module):
             total += p.numel()
         return total
 
-    def get_muon_and_adamw_param_groups(self) -> tuple[list[nn.Parameter], list[nn.Parameter]]:
+    def get_muon_and_adamw_param_groups(
+        self,
+        include_lm_head_in_muon: bool = False,
+        include_wte_in_muon: bool = False,
+    ) -> tuple[list[nn.Parameter], list[nn.Parameter]]:
         """Partition parameters into:
         - muon_params: all 2D hidden Linear weight matrices inside Transformer blocks
-        - adamw_params: embeddings, lm_head (tied with wte), LayerNorms, and any 1D params
+          (plus optionally untied lm_head / wte when explicitly requested)
+        - adamw_params: remaining trainable embeddings, lm_head, LayerNorm/RMSNorms, and 1D params
         """
         muon_params: list[nn.Parameter] = []
         adamw_params: list[nn.Parameter] = []
@@ -273,6 +345,10 @@ class ExactSymmetryGPT(nn.Module):
                 continue
             seen.add(id(p))
             if name.startswith("blocks.") and p.ndim == 2:
+                muon_params.append(p)
+            elif include_lm_head_in_muon and name == "lm_head.weight" and p.ndim == 2:
+                muon_params.append(p)
+            elif include_wte_in_muon and name == "wte.weight" and p.ndim == 2:
                 muon_params.append(p)
             else:
                 adamw_params.append(p)
