@@ -1,6 +1,6 @@
 # Measuring and Fixing Weight Imbalance in Transformers: Gauge Diagnostics, Optimizer Drift, and `llama.cpp` GGUF Quantization
 
-An empirical, reproducible three-part audit testing how continuous reparameterization ("gauge") symmetries in Transformer attention behave during pretraining, how optimizer choice (**SGD-momentum vs. AdamW vs. Muon**) shapes heavy-tailed residual activations across layers, and what actually moves the **`llama.cpp` GGUF quantization** Pareto frontier — testing attention rebalancing, SwiGLU column equalization, per-layer ablations, offline QuaRot-style Hadamard rotation (`R1`), Hessian-weighted SVD-LoRA (`--lora`), and diagnostic-guided native bit allocation (`--tensor-type` / `--target-size`).
+An empirical, reproducible five-part audit testing how continuous reparameterization ("gauge") symmetries in Transformer attention behave during pretraining, how optimizer choice (**SGD-momentum vs. AdamW vs. Muon**) shapes heavy-tailed residual activations across layers, what actually moves the **`llama.cpp` GGUF quantization** Pareto frontier, and why **outlier-free Muon models win on datacenter activation quantization (`W4A4` / `W8A8`) while losing `1.5×–6.9×` on local `llama.cpp` `+imatrix` GGUFs** (also published standalone at [thisis-Blake/muon-quantization-flip](https://github.com/thisis-Blake/muon-quantization-flip)).
 
 Every table metric and plotted value in this repository comes directly from the committed JSON, CSV, and `llama.cpp` log files under [`results/`](results/). Positive findings, falsified hypotheses, and negative results are reported on equal footing.
 
@@ -12,7 +12,7 @@ Inside every Transformer attention head, weights appear in paired bilinear produ
 
 In continuous-time gradient flow (**Noether's theorem** applied to neural mechanics; Du et al., 2018; Kunin et al., 2021; Tanaka & Kunin, 2021), continuous symmetries induce **conserved quantities ("Noether charges")**: $Q$ and $K$ remain balanced ($Q^\top Q - K^\top K = \text{const}$), and weights do not drift tangentially along redundant gauge orbits ($S_k = 0$). Discrete optimizers with finite learning rates break those conservation laws to very different degrees.
 
-We ran three experiments to test how this symmetry breaking relates to heavy-tailed **activation outliers** and low-bit post-training quantization:
+We ran five experiment tracks to test how optimizer symmetry breaking relates to heavy-tailed **activation outliers** and low-bit post-training quantization:
 
 1. **Part A — Observational Pretraining Audit (`EleutherAI/pythia-160m`, 15 checkpoints, CPU-only):**
    - Pythia's partial RoPE (`16` rotated dims + `48` unrotated dims per `64`-dim head) splits each head into two symmetry regimes. Per-plane RoPE scalar imbalance rises early (`step 256–8,000`, reaching 50% of peak drift by `step ~1,277`, then holding on a `0.101–0.109` plateau through `step143000`), preceding global residual excess kurtosis (`t_50% ≈ 22,182`) across the `14` log-spaced checkpoint intervals.
@@ -29,6 +29,16 @@ We ran three experiments to test how this symmetry breaking relates to heavy-tai
    - **Track 2d (Offline Hadamard rotation `R1` fails `48/48` on weight-only GGUF k-quants):** Exact global residual rotation (`H_4096` / Paley–Sylvester `H_3584`; `fp32` KL `< 1e-11`, residual excess kurtosis `21–358 → ~0`, Llama Layer-1 super weight `59×` smaller) **worsened Mean KLD in `48/48` cells** (`+11.5%` to `+199.1%`) by blinding `imatrix` (collapsing Qwen `ffn_gate/up` anisotropy `42,994 → 8.4`), folding FP32 `RMSNorm`, and smearing Llama Layer-1's super weight across all `4,096` rows (`8.95×` MSE).
    - **Track 2e (Hessian-weighted SVD-LoRA falsification & true Pareto frontier):** On `Llama Q3_K_S + imat`, a `3.38 MiB` (`+0.10%`) `l1_last5 r=16` Hessian-weighted `--lora` cut KLD by **`-30.39%` Wiki / `-29.18%` Code** (`64/64` chunks), while unweighted SVD gave `-1.42% / -0.84%`. **However**, strict falsification showed SVD-LoRA does **not** advance the true `llama.cpp` Pareto frontier: (1) storing just the **top-16 exact raw columns** (`sparse_col16`, `0.11%` of `14,336`) matched full SVD to `99.4%–99.7%` (`0.1359` vs `0.1357` Wiki, `0.0917` vs `0.0915` Code); (2) on **`IQ3_S + imat`**, the non-linear codebook already shrinks that column defect by **`14.8×`** (leaving SVD flat/worse on Llama and `-0.8%` on Qwen); (3) on **`Llama Q4_K_M`**, stock `llama-quantize --target-size` at equal bytes (`4.940 GB`) cut KLD **`-20.96% / -23.02%`** vs. SVD's `-3.28% / -3.33%`; and (4) CUDA `--lora` incurs a fixed `~2.2–2.9 ms/tok` overhead (`tg128` **`-12.3%` to `-19.2%`**, `pp512` **`-24.3%` to `-47.0%`** even for 6 layers).
    - **Three surviving actionable discoveries:** (1) On **`IQ3_S`**, diagnostic-guided promotion of just `1–3` high-error `ffn_down` layers to `q4_K` (`+7.4–22.3 MiB`, `0%` GPU overhead) **beats `IQ3_M` (`+71–98 MiB`) on both models at `4–8×` fewer bytes** (e.g., Qwen `L27/26=q4_K`: `-4.83%` Wiki / `-10.95%` Code vs. `IQ3_M`'s `-1.80% / +3.19%`); (2) an **upstream `llama-quantize` `i_ffn_down % 3` counter-shift bug** on `Q4_K_M` silently demotes downstream `Q6_K` layers when `--tensor-type` overrides a single `ffn_down` layer unless all `ffn_down` tensors are pinned; and (3) **Track 1 (`Qwen4-35B-A3B`)** demonstrates why perplexity alone misleads (`UD-Q2_K_XL` scores *lower* `WikiText-2` PPL `6.9497` than `BF16` `7.4062` via probability flattening while Top-1 drops to `86.04%` and KLD rises to `0.1223` nats).
+
+4. **Part D — Causal Gauge Interventions, Two-Key $O(d)$ Exit Cascade & KV-Cache Quantization (`45M` + `Qwen2.5-7B`):**
+   - **Exp 1 (Horizontal AdamW falsification):** Projecting out non-compact attention and SwiGLU vertical gauge drift across `18` controlled runs did not lower activation kurtosis (`GELU` or `SwiGLU`), confirming vertical bilinear drift is passive optimizer exhaust rather than the cause of outliers.
+   - **Exp 2 ($O(d)$ exit-spike solution):** Untying embeddings and training `lm_head` with Muon completely eliminated the Part B exit kurtosis spike (`L5: 18.12 → 0.15`, `final_ln: 12.88 → 0.05`, pure Gaussian everywhere) while dropping validation loss `-0.145` nats (`4.723 → 4.578`).
+   - **Exp 3 (`Qwen2.5-7B` KV-cache rebalancing backfire):** Despite `12.6×` (max `84×`) 32-channel Key RMS spread, exact QK gauge equalization worsened `q4_0` KV cache by `+26%` to `+51%` and `q8_0` KV cache by `+20%` to `+546%`.
+
+5. **Part E — The Muon Quantization Flip (`dmis-lab/OSP-1.4B` at `100B` & `1T` Tokens + `45M` / `185M` Scale-Up; standalone repo: [muon-quantization-flip](https://github.com/thisis-Blake/muon-quantization-flip)):**
+   - Auditing all five public `1.4B` `LlamaForCausalLM` checkpoints (`100B` isolated `Adam` / `Muon` / `Muon-Only`; `1T` `Adam` vs. `Muon-SSNorm-EmbProj`) in unmodified `llama.cpp` and an 8-scheme PyTorch W/A matrix confirmed a universal **180° quantization sign flip** across `30×` model scale (`45M` dense → `185M` MoE → `1.4B`).
+   - **Home GPU (`llama.cpp` weight-only GGUF + `--imatrix`):** Adam beats `1T-Muon-OSP` by **`2.7×–6.9×`** across `Q4_K_M`, `IQ3_S`, `Q3_K_S`, and `Q2_K` (`Q2_K` PPL `13.25` vs. `32.68`), and beats even the strictly isolated `100B-Muon` (`+21%` to `+49%`) and `100B-Muon-Only` (`+14%` to `+155%`) once `--imatrix` is enabled — because Muon flattens both weight spectra (`+12–13%` `erank`) and input-channel anisotropy (`107×–763×` flatter), **blinding `--imatrix`** (`-43%` vs. `-10%` on `100B Q2_K`; `-60%` vs. `-9%` on `1T Q4_K_M`).
+   - **Datacenter (`W8A8_tok` / `W4A4_tok` / `W16A4_tok`):** Winner flips 180° — `1T-Adam` collapses into gibberish on `W4A4_tok` (`PPL 90,647`), while `1T-Muon-OSP` survives (`PPL 74.6`, **`4.6×` lower KLD / `1,214×` better PPL**), and isolated `100B-Muon` crushes `100B-Adam` **`3.5×–4.3×`** on `W8A8_tok`.
 
 ---
 
@@ -287,6 +297,25 @@ On `Llama-3.1-8B Q3_K_S + imatrix`, extracting a division-free activation-weight
 
 ---
 
+## Part E: The Muon Quantization Flip (`dmis-lab/OSP-1.4B`, `100B` & `1T` Scale)
+
+Standalone focused repo: **[thisis-Blake/muon-quantization-flip](https://github.com/thisis-Blake/muon-quantization-flip)** | Full technical report: **[results/PART_E_OSP14B_MUON_QUANT.md](results/PART_E_OSP14B_MUON_QUANT.md)** | Raw data: [`results/part_e_osp14b_results.json`](results/part_e_osp14b_results.json), [`results/part_e_dense45m_flip.json`](results/part_e_dense45m_flip.json), [`results/part_e_moe185m_flip.json`](results/part_e_moe185m_flip.json)
+
+Auditing all five real `1.4B` `LlamaForCausalLM` checkpoints from Park et al. (2025) (`100B` isolated optimizer trio: `100B-Adam`, `100B-Muon`, `100B-Muon-Only`; `1T` pair: `1T-Adam` vs. `1T-Muon-SSNorm-EmbProj`) in unmodified `llama.cpp` (`16,320` scored tokens each on `WikiText-2` + Python code) plus an 8-scheme PyTorch W/A matrix confirms the exact **180° optimizer–quantization sign flip** observed at `45M` dense and `185M` MoE scale:
+
+- **Home GPU (`llama.cpp` weight-only GGUF + `--imatrix`):** Adam beats `1T-Muon-SSNorm-EmbProj` by **`2.7×–6.9×`** across all four GGUF tiers (`Q4_K_M`, `IQ3_S`, `Q3_K_S`, `Q2_K`) and beats strictly isolated `100B-Muon` (`+21%` to `+49%`) and `100B-Muon-Only` (`+14%` to `+155%`) once `--imatrix` is turned on. Smooth Muon activations erase the channel anisotropy `--imatrix` relies on (`qkv_in` `max/med` drops `107×–763×`), cutting `--imatrix` leverage `4.4×–5.2×` at `100B` and up to `7×–38×` at `1T` (compounded at `1T` by `SSNorm`/`EmbProj` folding large range onto `lm_head` and `embed_tokens`).
+- **Datacenter (`W8A8_tok` / `W4A4_tok` / `W16A4_tok`):** The winner flips 180°. On `W4A4_tok`, `1T-Adam` collapses (`PPL = 90,647`), whereas `1T-Muon-SSNorm-EmbProj` holds together (`PPL = 74.6`, **`4.6×` lower KLD / `1,214×` better PPL**), and isolated `100B-Muon` beats `100B-Adam` **`3.5×–4.3×`** on `W8A8_tok`.
+
+![Part E Muon Quantization Sign Flip](results/part_e_muon_quant_sign_flip.png)
+![Part E Muon Quantization Across Scales and PPL](results/part_e_muon_quant_scales_and_ppl.png)
+
+Regenerate both Part E figures on CPU directly from the committed JSONs:
+```bash
+CUDA_VISIBLE_DEVICES="" uv run python plot_part_e.py
+```
+
+---
+
 ## Prior Art & Contribution Scope
 
 We do **not** claim to invent neural conservation laws, orthogonalized momentum, or cross-layer weight equalization:
@@ -307,6 +336,9 @@ We do **not** claim to invent neural conservation laws, orthogonalized momentum,
 5. **Open Follow-Ups:**
    - **Upstream `llama-quantize`:** report/fix the `i_ffn_down % 3` counter-shift bug when overriding a single `ffn_down` tensor with `--tensor-type` on `Q4_K_M`, and investigate why `IQ3_S` with `1–3` promoted `ffn_down=q4_K` layers beats `IQ3_M` across both families.
    - **Quantized KV cache (`-ctk q4_0`):** under `(j, j + 64)` `rotate_half` pairing (`head_dim = 128`), a `32`-channel `q4_0` KV-cache block shares one runtime scale across one half of each of `32` distinct RoPE planes, where `Qwen2.5-7B`'s `6.52×` per-plane Q/K norm skew could matter when `LLAMA_ATTN_ROT_DISABLE` turns off `llama.cpp` PR #21038's runtime Hadamard KV rotation.
+   - **Pre-quantization training-time exit fix (Part D Exp 2 → Quantization loop):** Once Part D Experiment 2 isolates what suppresses the `L5 / final_ln` exit kurtosis spike during pretraining (e.g., Muon + frozen `RMSNorm` + untied symmetric `lm_head` vs. baseline AdamW/Muon), quantize the resulting checkpoints (3-bit / 4-bit) to test whether fixing exit spikiness *during training* eliminates the last-layer `ffn_down` quantization KLD cliff observed in Part C.
+   - **Muon vs. AdamW `W2A16` vs. `W4A4` + weight effective-rank check (`head-census` Move #2B):** Test Carbon's "training-time Gaussian noise-floor trap" hypothesis on the saved `185M` Muon vs. AdamW checkpoints — compare weight singular-value entropy / effective rank and `W4A4` (weight + activation quant) vs. `W2A16` (weight-only) KLD to see if Muon's `250×` lower kurtosis crushes AdamW on `W4A4` even if flat-spectrum weights hurt `W2A16`.
+   - **Higher-bit per-expert vs. per-layer mixed precision (`head-census` Move #4 follow-up, ~2 min):** Compare per-layer `INT6/INT4` and `INT8/INT4` against per-expert `INT6/INT4` and `INT8/INT4` (and uniform `INT5/INT6`) on `OLMoE-1B-7B` to verify whether avoiding the `INT2` cliff changes the Move #4 verdict or confirms that `91%` between-layer `INT4` variance makes per-layer allocation sufficient.
 
 ---
 
@@ -383,5 +415,7 @@ CUDA_VISIBLE_DEVICES="" uv run python plot_part_c_g2.py --print-tables
 - [`rebalance_quant_ab.py`](rebalance_quant_ab.py), [`part_c_eval.py`](part_c_eval.py), & [`plot_part_c.py`](plot_part_c.py) — Part C GQA zero-loss QK/VO gauge rebalancer, `llama.cpp` KLD runner, and figures.
 - [`rebalance_swiglu_ab.py`](rebalance_swiglu_ab.py), [`part_c_g2_multimodel.py`](part_c_g2_multimodel.py), & [`plot_part_c_g2.py`](plot_part_c_g2.py) — Track 2b exact SwiGLU `up_proj`/`down_proj` rescaling (`Qwen2ForCausalLM`, `LlamaForCausalLM`), the two-model convert / imatrix / quantize / KLD pipeline, and the Track 2b figure and tables.
 - [`part_c_g3_layer_ablation.py`](part_c_g3_layer_ablation.py), [`part_c_part2_hadamard.py`](part_c_part2_hadamard.py), [`part_c_part2_svd_lora.py`](part_c_part2_svd_lora.py), & [`part_c_part3_pareto.py`](part_c_part3_pareto.py) — Track 2c–2e per-layer ablations, exact global Hadamard `R1` rotation, activation-weighted SVD-LoRA extraction, and the `IQ3_S`/`Q4_K_M` Pareto + GPU/CPU throughput falsification suite.
-- [`tests/`](tests/) — CPU unit tests covering Parts A, B, and C (including SwiGLU rebalancing).
-- [`results/`](results/) — Raw JSON/CSV measurements (`part_c_g3_layer_ablation.json`, `part_c_part2_linalg.json`, `part_c_part3_pareto.json`, etc.), `llama.cpp` logs, PNG figures, and per-part reports ([`RESULTS.md`](results/RESULTS.md), [`PART_B_RESULTS.md`](results/PART_B_RESULTS.md), [`PART_C_RESULTS.md`](results/PART_C_RESULTS.md)).
+- [`part_d_exp1_horizontal.py`](part_d_exp1_horizontal.py), [`part_d_exp2_symmetry_cascade.py`](part_d_exp2_symmetry_cascade.py), [`part_d_exp3_kv_cache_quant.py`](part_d_exp3_kv_cache_quant.py), & [`plot_part_d.py`](plot_part_d.py) — Part D causal horizontal AdamW projection, Two-Key $O(d)$ exit-spike cascade, and `Qwen2.5-7B` KV-cache quantization audit.
+- [`part_e_osp14b_audit.py`](part_e_osp14b_audit.py) & [`plot_part_e.py`](plot_part_e.py) — Part E real `1.4B` (`100B` & `1T`) `dmis-lab/OSP-1.4B` Adam vs. Muon `llama.cpp` + PyTorch W/A sign-flip audit and figure generator.
+- [`tests/`](tests/) — CPU unit tests covering Parts A–D (including SwiGLU rebalancing and horizontal gauge projection).
+- [`results/`](results/) — Raw JSON/CSV measurements (`part_c_g3_layer_ablation.json`, `part_c_part2_linalg.json`, `part_c_part3_pareto.json`, `part_d_exp*`, `part_e_osp14b_results.json`, etc.), `llama.cpp` logs, PNG figures, and per-part reports ([`RESULTS.md`](results/RESULTS.md), [`PART_B_RESULTS.md`](results/PART_B_RESULTS.md), [`PART_C_RESULTS.md`](results/PART_C_RESULTS.md), [`PART_E_OSP14B_MUON_QUANT.md`](results/PART_E_OSP14B_MUON_QUANT.md)).
